@@ -20,18 +20,28 @@ The estimate_pose.py script can be called from the command line.
 
 ## Arguments
 This Script takes the following arguments:
+
 --dir (string): the input directory where the video file is located
+
 --user_id (string): the user id encoded folder (see -> Datastructure)
+
 --guid (string): the encoded unique id of the video to be processed
+
 --file-ext (string): the file extension of the video
+
 (dir, user_id, guid, file-ext will be concatenated to find the file at dir/user_id/guid.file-ext)
+
 --new-file-ext (string): if given, ffmpeg will convert the video to this extension
+
 --scale-fps (boolean): if True, ffmpeg will interpolate the video to 50fps because the model has been trained on 50fps recordings, for the most consistent results
 
 ## Estimation
 First the script will convert the input to the desired file extension and interpolate the fps (if arguments are given). 
+
 Detectron2 will then extract 2D keypoints from the input and save them in a file next to the input, with the same name but suffix _detectron_result.
+
 From this result VideoPose3D will do some preprocessing on the keypoints.
+
 After the preprocessing VideoPose3D will generate a estimation of the joint positions and save them to a file next to the input, with the same name but suffix _estimation_result.
 
 
