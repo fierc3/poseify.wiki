@@ -2,7 +2,8 @@ The libraries used in the latest state of the project
 
 ## Frontend
 ### react client
-- _devextreme _(non-commercial applications -> free of charge)
+- fluent UI (MIT -> free for all)
+- ~~devextreme~~ (non-commercial applications -> free of charge)
 - ~~redux~~ (decided against it for now, react context should be enough for now)
 
 ## Backend
