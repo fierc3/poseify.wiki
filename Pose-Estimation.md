@@ -32,7 +32,7 @@ This Script takes the following arguments:
 --dir (string): the input directory where the video file is located 
 (example: C:\Uploads\ or relative path video_input)
 
---user_id (string): the user id encoded folder (see -> Datastructure) 
+--user-id (string): the user id encoded folder (see -> Datastructure) 
 (example: user_1234)
 
 --guid (string): the encoded unique id of the video to be processed
