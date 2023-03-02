@@ -12,6 +12,8 @@ In the Repo is a requirements.txt that contains all required pip packages by Det
 Detectron2D can be installed with pip install git+https://github.com/facebookresearch/detectron2.git
 
 There is a installer script vp3d_installer.ps1 that will install all dependencies and programs required for the VideoPose3D and Detectron2 part of this Project to function. 
+This Script should be run in the location it resides in when the repo is pulled. VideoPose3D will be installed in that place by the script.
+If desired installation paths can be changed in the file itself. The script will prompt the user for every installation separately, so installing individual components can be skipped.
 
 Note that a virtual environment is not recommended, as it will lead to problems with subprocesses.
 
