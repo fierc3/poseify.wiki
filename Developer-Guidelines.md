@@ -1,7 +1,7 @@
 Here are a few guidelines when working on this project ranging from technical to methodical guidelines:
 
 # Definition of Done (Github Issues)
-The Definition of Done (DoD) has to be fulfilled when the issue wants to be closed/set to Done.
+The Definition of Done (DoD) has to be fulfilled when the issue wants to receive the status DONE.
 
 ## General
 - All acceptance criteria in the description are fulfilled
@@ -15,6 +15,12 @@ The Definition of Done (DoD) has to be fulfilled when the issue wants to be clos
 ## Review & testing
 - Code changes done on the main-branch have to be done via a pull request
 - Reviewer HAS to be someone other then the main contributor of the incoming branch
+
+## Closing an Issue
+- An issue will be closed at the end of the sprint review when
+  - The majority of the developers say the quality is good AND the stakeholder doesn't have any problems with it
+- This means issues should only be closed during the sprint review
+
 
 # GIT
 ## Code Changes
