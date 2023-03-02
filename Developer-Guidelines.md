@@ -1,5 +1,20 @@
 Here are a few guidelines when working on this project ranging from technical to methodical guidelines:
 
+# Definition of Done (Github Issues)
+The Definition of Done (DoD) has to be fulfilled when the issue wants to be closed/set to Done.
+
+## General
+- All acceptance criteria in the description are fulfilled
+- The code is merged to the main branch OR the GitHub WIKI is updated
+
+## Documentation
+- All relevant documentation is updated
+  - Document should always be updated when noted in the Issue
+
+## Review & testing
+- Code changes done on the main-branch have to be done via a pull request
+- Reviewer HAS to be someone other then the main contributor of the incoming branch
+
 # GIT
 ## Code Changes
 When a developer makes new changes to the codebase a new branch should be used and merged via a PR that is linked with the fitting issue.
