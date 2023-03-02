@@ -10,6 +10,7 @@ The Definition of Done (DoD) has to be fulfilled when the issue wants to be clos
 ## Documentation
 - All relevant documentation is updated
   - Document should always be updated when noted in the Issue
+- Issues regarding ONLY documentation have to be closed via a comment stating the changes made to the wiki
 
 ## Review & testing
 - Code changes done on the main-branch have to be done via a pull request
