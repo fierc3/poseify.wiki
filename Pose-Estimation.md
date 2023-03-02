@@ -20,7 +20,7 @@ The estimate_pose.py script can be called from the command line.
 
 ## Arguments
 This Script takes the following arguments:
-
+```
 --dir (string): the input directory where the video file is located
 
 --user_id (string): the user id encoded folder (see -> Datastructure)
@@ -34,7 +34,7 @@ This Script takes the following arguments:
 --new-file-ext (string): if given, ffmpeg will convert the video to this extension
 
 --scale-fps (boolean): if True, ffmpeg will interpolate the video to 50fps because the model has been trained on 50fps recordings, for the most consistent results
-
+```
 ## Estimation
 First the script will convert the input to the desired file extension and interpolate the fps (if arguments are given). 
 
