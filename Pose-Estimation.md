@@ -21,17 +21,23 @@ The estimate_pose.py script can be called from the command line.
 ## Arguments
 This Script takes the following arguments:
 ```
---dir (string): the input directory where the video file is located
+--dir (string): the input directory where the video file is located 
+(example: C:\Uploads\ or relative path video_input)
 
---user_id (string): the user id encoded folder (see -> Datastructure)
+--user_id (string): the user id encoded folder (see -> Datastructure) 
+(example: user_1234)
 
 --guid (string): the encoded unique id of the video to be processed
+(example: video_8765)
 
 --file-ext (string): the file extension of the video
+(example: mp4)
 
 (dir, user_id, guid, file-ext will be concatenated to find the file at dir/user_id/guid.file-ext)
+(example: C:\Uploads\user_1234\video_8765.mp4)
 
 --new-file-ext (string): if given, ffmpeg will convert the video to this extension
+(example: webm)
 
 --scale-fps (boolean): if True, ffmpeg will interpolate the video to 50fps because the model has been trained on 50fps recordings, for the most consistent results
 ```
