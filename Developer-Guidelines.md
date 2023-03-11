@@ -62,7 +62,7 @@ namespace Backend.Controllers {
 
 
         [HttpGet(Name = "GetCurrentUserProfile")]
-        public DefaultReturn<UserProfile, DefaultError> Get(string guid)
+        public ActionResult<UserProfile> Get(string guid)
         {
             _logger.LogDebug("UserProfile GET requesed");
             UserProfile? data = null;
@@ -73,44 +73,22 @@ namespace Backend.Controllers {
                 // use linq or rql to load Userprofile
                 data= session.Query<UserProfile>().Where(x => x.InternalGuid == guid).FirstOrDefault();
             }
-            
-            var error = new DefaultError();
-            if (data == null)
+
+            if(data == null)
             {
-                error.ErrorCode = "10";
-                error.ErrorText = $"Userporfile with ID {guid} not found";
+                return NotFound();
             }
 
-            return new DefaultReturn<UserProfile, DefaultError>()
-            {
-                Data = data,
-                Error = error,
-                Success = data == null ? false : true // only return sucessfull if userprofile was found
-            };
+            return data;
         }
     }
 }
 ```
 
 The following points are important to follow:
-- Try using DefaultReturn when possible as the return type. With generics
-
-```
-using System.Collections.Generic;
-using System.Text.Json.Serialization;
-
-[Serializable]
-public class DefaultReturn<TData, TError>
-{
-    public bool Success { get; set; } = false;
-
-    public TData? Data { get; set; }
-
-    public TError? Error { get; set; }
-}
-```
-
-- DefaultReturn can be adjusted to the matched entity that needs to be returned. In this example, the data ("JSON") that should be returned is UserProfile.
+- Try using ProblemDetails to describe issues that occurred in the backend
+. Use Serializable classes to display data from the backend
+- Use JSONIgnore to hide data not relevant for the frontend
 
 ```
 using System.Collections.Generic;
@@ -127,20 +105,6 @@ public class UserProfile
 
     [JsonIgnore]
     public string InternalGuid { get; set; } = "";
-
-}
-```
-
-- Same goes for the second generic parameter for DefaultReturn, which describes the ErrorData. For most cases, the default entity of DefaultError can be used, which contains an error code and an error text
-
-```using System.Collections.Generic;
-using System.Text.Json.Serialization;
-
-[Serializable]
-public class DefaultError
-{
-    public string ErrorCode { get; set; }  = "";
-    public string ErrorText { get; set; } = "";`
 
 }
 ```
@@ -163,12 +127,6 @@ export interface IApiData{
 }
 ```
 
-- Default Value is strucucted the same as in the backend
-```
-export interface IDefaultReturn {
-    success: boolean;
-    data: IApiData | undefined;
-    error: IError;
-}
-```
+- Problemdetails is handled in the frontend with a custom interface
+
 
