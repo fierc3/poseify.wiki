@@ -29,6 +29,11 @@ naming for branches should be: _feature/issuenumber-shorttitle => Example: featu
 
 # Backend
 
+## Local Development Installation
+1. Install .NET 7 & Visual Studio 2022
+2. Install RavenDB (https://ravendb.net/learn/inside-ravendb-book/reader/4.0/2-zero-to-ravendb#setting-ravendb-on-your-machine)
+3. Change RavenDB port to 6969 (currently our connection string for local development)
+
 ## Creating API Endpoints
 Base the implementation of new endpoints on the structure of existing endpoints.
 
