@@ -146,7 +146,12 @@ public class DefaultError
 ```
 
 # Frontend
-## Calling APIs
+
+## Local Development Installation
+1. Install Node 16.15.1
+2. Run npm install in react-client folder
+3. npm start to run application (make sure port is 3000 for development)
+
 Use the existing api.ts helper class to write API calls. For most use cases the helper method fetchWithDefaults can be used for fast and correctly handling of API calls.
 
 Important to note:
