@@ -11,6 +11,7 @@ The libraries used in the latest state of the project
 - Newtonsoft (open source software and is completely free for commercial use)
 - Swashbuckle MIT License
 - Raven DB Client
+- Duende.BFF
 
 ### Python
 #### Used for pose estimation and video pose 3d
