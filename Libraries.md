@@ -12,6 +12,7 @@ The libraries used in the latest state of the project
 - Swashbuckle MIT License
 - Raven DB Client
 - Duende.BFF
+- Microsoft SPA Proxy
 
 ### Python
 #### Used for pose estimation and video pose 3d
