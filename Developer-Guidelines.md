@@ -112,7 +112,7 @@ public class UserProfile
 # Frontend
 
 ## Local Development Installation
-1. Install Node 16.15.1
+1. Install Node 16.X
 2. Run npm install in react-client folder
 3. npm start to run application (make sure port is 3000 for development)
 
