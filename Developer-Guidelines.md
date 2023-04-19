@@ -27,7 +27,36 @@ The Definition of Done (DoD) has to be fulfilled when the issue wants to receive
 When a developer makes new changes to the codebase a new branch should be used and merged via a PR that is linked with the fitting issue.
 naming for branches should be: _feature/issuenumber-shorttitle => Example: feature/6-backend-setup_
 
-# Backend
+## Commits
+Commits should follow the following best practices rules: 
+
+### Related Changes
+A commit should be a wrapper for related changes. For example, fixing two different bugs should produce two separate commits. Small commits make it easier for other developers to understand the changes and roll them back if something went wrong. With tools like the staging area and the ability to stage only parts of a file, Git makes it easy to create very granular commits.
+
+### Commit Often
+Committing often keeps your commits small and, again, helps you commit only related changes. Moreover, it allows you to share your code more frequently with others. That way it‘s easier for everyone to integrate changes regularly and avoid having merge conflicts. Having large commits and sharing them infrequently, in contrast, makes it hard to solve conflicts.
+
+### Don't Commit Half-Done Work
+You should only commit code when a logical component is completed. Split a feature‘s implementation into logical chunks that can be completed quickly so that you can commit often. If you‘re tempted to commit just because you need a clean working copy (to check out a branch, pull in changes, etc.) consider using Git‘s «Stash» feature instead.
+
+### Test Your Code Before You Commit
+Resist the temptation to commit something that you «think» is completed. Test it thoroughly to make sure it really is completed and has no side effects (as far as one can tell). While committing half-baked things in your local repository only requires you to forgive yourself, having your code tested is even more important when it comes to pushing/sharing your code with others.
+
+### Write Good Commit Messages
+Begin your message with a short summary of your changes (up to 50 characters as a guideline). Separate it from the following body by including a blank line. The body of your message should provide detailed answers to the following questions: – What was the motivation for the change? – How does it differ from the previous implementation? Use the imperative, present tense («change», not «changed» or «changes») to be consistent with generated messages from commands like git merge. Having your files backed up on a remote server is a nice side effect of having a version control system. But you should not use your VCS like it was a backup system. When doing version control, you should pay attention to committing semantically (see «related changes») - you shouldn‘t just cram in files.
+
+Best practices Source: https://gist.github.com/luismts/495d982e8c5b1a0ced4a57cf3d93cf60
+
+## Pull Requests
+To merge into main branch we use Pull Requests. Pull requests should have the same naming as a commit message and be **squashed** during the merge.
+### Good example
+![image](https://user-images.githubusercontent.com/16936182/233104734-98185d4c-bdfb-44b6-b2b0-ea59c49dc56b.png)
+
+### Bad example
+![image](https://user-images.githubusercontent.com/16936182/233105723-eea7be04-e640-416c-b9f4-77ba43db1adf.png)
+
+
+# Backend CORE
 
 ## Local Development Installation
 1. Install .NET 7 & Visual Studio 2022
@@ -85,7 +114,7 @@ namespace Backend.Controllers {
 }
 ```
 
-The following points are important to follow:
+The following points are essential to follow:
 - Try using ProblemDetails to describe issues that occurred in the backend
 . Use Serializable classes to display data from the backend
 - Use JSONIgnore to hide data not relevant for the frontend
@@ -113,9 +142,10 @@ public class UserProfile
 
 ## Local Development Installation
 1. Install Node 16.X
-2. Run npm install in react-client folder
-3. npm start to run application (make sure port is 3000 for development)
+2. Run NPM INSTALL if node modules has changed
+3. Start BFF via Visual Studio
 
+### api.ts
 Use the existing api.ts helper class to write API calls. For most use cases the helper method fetchWithDefaults can be used for fast and correctly handling of API calls.
 
 Important to note:
