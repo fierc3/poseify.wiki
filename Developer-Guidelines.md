@@ -63,6 +63,19 @@ To merge into main branch we use Pull Requests. Pull requests should have the sa
 2. Install RavenDB (https://ravendb.net/learn/inside-ravendb-book/reader/4.0/2-zero-to-ravendb#setting-ravendb-on-your-machine)
 3. Change RavenDB port to 6969 (currently our connection string for local development)
 
+### Quick start RavenDb with docker
+Step 1:
+Open Powershell
+
+Step 2:
+Setup args
+$rvn_args = "--Setup.Mode=None --License.Eula.Accepted=true" 
+
+Step3:
+Start docker on port 6969
+docker run -p 6969:8080 -e RAVEN_ARGS=$rvn_args ravendb/ravendb
+
+
 ## Creating API Endpoints
 Base the implementation of new endpoints on the structure of existing endpoints.
 
