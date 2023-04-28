@@ -61,7 +61,7 @@ To merge into main branch we use Pull Requests. Pull requests should have the sa
 ## Local Development Installation
 1. Install .NET 7 & Visual Studio 2022
 2. Install RavenDB (https://ravendb.net/learn/inside-ravendb-book/reader/4.0/2-zero-to-ravendb#setting-ravendb-on-your-machine)
-3. Change RavenDB port to 6969 (currently our connection string for local development)
+3. Change RavenDB port to 6969 (currently our connection string for local development) and create Dev databse
 
 ### Quick start RavenDb with docker
 Step 1:
