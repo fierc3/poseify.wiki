@@ -15,8 +15,10 @@ After processing an upload the original file will be deleted.
 An intermediate file resulting from detectron ending in .npy will be deleted aswell.
 
 # Database
-![image](https://user-images.githubusercontent.com/19147730/236153755-19a6d248-20b4-4757-b944-7f9b3da387fb.png)
+![image](https://user-images.githubusercontent.com/19147730/236154564-61b5a8b3-2264-4a57-833a-3da1fc492f5d.png)
 
 For the database RavenDB will be used which is a very young and cutting edge NoSQL database.
 
 Estimation documents will be where a finished estimation and its preview will be attached to. 
+
+An enum "Estimationstate" is used to track the state of an estimation, that will also be reflected to the end user on the frontend
