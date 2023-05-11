@@ -61,19 +61,44 @@ To merge into main branch we use Pull Requests. Pull requests should have the sa
 ## Local Development Installation
 1. Install .NET 7 & Visual Studio 2022
 2. Install RavenDB (https://ravendb.net/learn/inside-ravendb-book/reader/4.0/2-zero-to-ravendb#setting-ravendb-on-your-machine)
-3. Change RavenDB port to 6969 (currently our connection string for local development) and create Dev databse
+3. Change RavenDB port to 6969 (currently our connection string for local development) and create Dev database
+4. Start docker images needed for identity server
 
 ### Quick start RavenDb with docker
-Step 1:
+#### Step 1:
 Open Powershell
 
-Step 2:
+#### Step 2:
 Setup args
 $rvn_args = "--Setup.Mode=None --License.Eula.Accepted=true" 
 
-Step3:
+#### Step3:
 Start docker on port 6969
 docker run -p 6969:8080 -e RAVEN_ARGS=$rvn_args ravendb/ravendb
+
+### Starting Identity Server with docker
+#### 1. Setting up HTTPS
+dotnet dev-certs https -ep $env:USERPROFILE\.aspnet\https\aspnetapp.pfx -p <pwhttps>
+dotnet dev-certs https --trust
+
+#### 2. Setting up docker network
+
+`docker network create --subnet=172.18.0.0/16 poseify-net`
+
+#### 3. Setting Up SQL Server
+Get mssqlserver linux image and run it with the password you want
+
+`docker pull microsoft/mssql-server-linux:2022-latest`
+
+`docker run --net poseify-net --ip 172.18.0.18 -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=<pw>" -p 1433:1433 -d mcr.microsoft.com/mssql/server:2022-latest`
+
+#### 4. Run Migration Script
+Connect to mssql server and execute the following file for datastructure: **setup.sql**
+
+#### 3. Starting identityServer Image with HTTPS
+run identityserverpoesify image (image currently not available on dockerhub, please request directly)
+
+`docker run --net poseify-net --ip 172.18.0.19 --rm -it -p 8000:80 -p 8001:443 -e ASPNETCORE_URLS="https://+;http://+" -e ASPNETCORE_HTTPS_PORT=8001 -e ASPNETCORE_Kestrel__Certificates__Default__Password="<pwhttps>" -e ASPNETCORE_Kestrel__Certificates__Default__Path=/https/aspnetapp.pfx -v $env:USERPROFILE\.aspnet\https:/https/ identityserverposeifydev:1.0.0`
 
 
 ## Creating API Endpoints
