@@ -19,6 +19,6 @@ An intermediate file resulting from detectron ending in .npy will be deleted asw
 
 For the database RavenDB will be used which is a very young and cutting edge NoSQL database.
 
-Estimation documents will be where a finished estimation and its preview will be attached to. 
+"Estimation" documents are the results of an uploaded file, if pose-estimation succeeded, the joint positions will be attached to it as .npz and .json files, as well as a .mp4 preview file
 
 An enum "Estimationstate" is used to track the state of an estimation, that will also be reflected to the end user on the frontend
