@@ -72,6 +72,7 @@ The following are prerequisites that need to be installed on the local system.
 - Anaconda
 - .NET 7
 - CUDA 11.7
+
 To avoid interfering with your global Python installation, it is logical to establish an Anaconda environment and solely operate within it. In the settings of the Core backend application, you can designate the Python path to that particular environment.
 
 To be able to run CUDA install the required Pytorch packages with the following command (Check first if your graphics card supports CUDA).
@@ -84,7 +85,8 @@ Once the installer has finished, the next step is to open the Poseify .NET Solut
   - EstimationScriptLocation: Location of estimate_pose.py
   - UploadDirectory: Directory where uploads are temporarily stored before being processed and stored in the database
   - OverridPythonVersion: Add the path to the created Conda environment
-  - Before the Solution can be started a few docker images need to be running. The following is the official Poseify docker installation guide which can also be found online on Github in English:
+
+Before the Solution can be started a few docker images need to be running. The following is the official Poseify docker installation guide which can also be found online on Github in English:
 
 ### 1. Start commandline
 Open Powershell or the preferred command line. HINT: The following installation guide was only tested on Windows but should also work on Linux (the Powershell commands need to be translated into the language of another shell if Powershell is not available).
