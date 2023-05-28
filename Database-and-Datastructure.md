@@ -15,7 +15,7 @@ After processing an upload the original file will be deleted.
 An intermediate file resulting from detectron ending in .npy will be deleted aswell.
 
 # Database
-![image](https://user-images.githubusercontent.com/19147730/236154564-61b5a8b3-2264-4a57-833a-3da1fc492f5d.png)
+![image](https://github.com/fierc3/poseify/assets/19147730/eb423117-7b28-4c89-bb29-9b700ff33850)
 
 For the database RavenDB will be used which is a very young and cutting edge NoSQL database.
 
