@@ -58,47 +58,76 @@ To merge into main branch we use Pull Requests. Pull requests should have the sa
 
 # Backend CORE
 
-## Local Development Installation
+## Local Development Installation Overview
 1. Install .NET 7 & Visual Studio 2022
 2. Install RavenDB (https://ravendb.net/learn/inside-ravendb-book/reader/4.0/2-zero-to-ravendb#setting-ravendb-on-your-machine)
 3. Change RavenDB port to 6969 (currently our connection string for local development) and create Dev database
 4. Start docker images needed for identity server
 
-### Quick start RavenDb with docker
-#### Step 1:
-Open Powershell
+## Detailed Install Guide (Copied from WIPRO Documentation)
+The objective of this section is to provide instructions for setting up a local instance of the project. Any further requirements involved in deploying testing or production systems were omitted, since they may differ significantly.
 
-#### Step 2:
-Setup args
-$rvn_args = "--Setup.Mode=None --License.Eula.Accepted=true" 
+The following are prerequisites that need to be installed on the local system. 
+- Python 3.8.0
+- Anaconda
+- .NET 7
+- CUDA 11.7
+To avoid interfering with your global Python installation, it is logical to establish an Anaconda environment and solely operate within it. In the settings of the Core backend application, you can designate the Python path to that particular environment.
 
-#### Step3:
-Start docker on port 6969
-docker run -p 6969:8080 -e RAVEN_ARGS=$rvn_args ravendb/ravendb
+To be able to run CUDA install the required Pytorch packages with the following command (Check first if your graphics card supports CUDA).
+conda install pytorch torchvision torchaudio pytorch-cuda=11.7 -c pytorch -c nvidia
 
-### Starting Identity Server with docker
-#### 1. Setting up HTTPS
-dotnet dev-certs https -ep $env:USERPROFILE\.aspnet\https\aspnetapp.pfx -p <pwhttps>
-dotnet dev-certs https --trust
+To help with the rest of the VideoPose3D installation an installer script was written. It installs ffmpeg, detectron2 and videopose3d, which are all required for the execution of PoseEstimation. To ensure that detectron2 and videpose3d work with this setup 2 forks were created that made a few changes so that it can be used easily in this project.
 
-#### 2. Setting up docker network
+Once the installer has finished, the next step is to open the Poseify .NET Solution in Visual Studio and update the application settings to match update paths
+- Core Appsettings
+  - EstimationScriptLocation: Location of estimate_pose.py
+  - UploadDirectory: Directory where uploads are temporarily stored before being processed and stored in the database
+  - OverridPythonVersion: Add the path to the created Conda environment
+  - Before the Solution can be started a few docker images need to be running. The following is the official Poseify docker installation guide which can also be found online on Github in English:
+
+### 1. Start commandline
+Open Powershell or the preferred command line. HINT: The following installation guide was only tested on Windows but should also work on Linux (the Powershell commands need to be translated into the language of another shell if Powershell is not available).
+
+### 2 Starting RavenDb with docker
+
+#### 2.1 Accept RavenDb Eula
+
+`Setup args $rvn_args = "--Setup.Mode=None --License.Eula.Accepted=true"`
+
+#### 2.2 Start RavenDB on correct port
+
+`Start docker on port 6969 docker run -p 6969:8080 -e RAVEN_ARGS=$rvn_args ravendb/ravendb`
+
+### 3 Starting Identity Server with docker
+
+#### 3.1 Setting up HTTPS
+
+`dotnet dev-certs https -ep $env:USERPROFILE.aspnet\https\aspnetapp.pfx -p dotnet dev-certs https --trust`
+
+#### 3.2 Setting up docker network. Need to the communcation between IdentityServer and MSSQL
 
 `docker network create --subnet=172.18.0.0/16 poseify-net`
 
-#### 3. Setting Up SQL Server
-Get mssqlserver linux image and run it with the password you want
+#### 3.3 Setting Up SQL Server. Run mssqlserver linux image with a custom password
 
 `docker pull microsoft/mssql-server-linux:2022-latest`
 
 `docker run --net poseify-net --ip 172.18.0.18 -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=<pw>" -p 1433:1433 -d mcr.microsoft.com/mssql/server:2022-latest`
 
-#### 4. Run Migration Script
-Connect to mssql server and execute the following file for datastructure: **setup.sql**
+#### 3.4 Run Migration Script
 
-#### 3. Starting identityServer Image with HTTPS
-run identityserverpoesify image (image currently not available on dockerhub, please request directly)
+Connect to mssql server and execute the script setup.sql 
+
+#### 3.5 Starting identityServer Image with HTTPS (image currently not available on dockerhub, please request directly)
 
 `docker run --net poseify-net --ip 172.18.0.19 --rm -it -p 8000:80 -p 8001:443 -e ASPNETCORE_URLS="https://+;http://+" -e ASPNETCORE_HTTPS_PORT=8001 -e ASPNETCORE_Kestrel__Certificates__Default__Password="<pwhttps>" -e ASPNETCORE_Kestrel__Certificates__Default__Path=/https/aspnetapp.pfx -v $env:USERPROFILE\.aspnet\https:/https/ identityserverposeifydev:1.0.0`
+
+### 4 Update frontend packages. 
+Run the following command in the ClientApp folder.
+`npm install`
+
+With these steps done the BFFWeb and Core can be deployed via Visual Studio and be accessible on localhost. If there are any errors with python and videopose3d it is recommended to check the package list to compare if all the correct versions were installed.
 
 
 ## Creating API Endpoints
