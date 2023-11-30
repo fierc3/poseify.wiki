@@ -1,4 +1,5 @@
 # What is Poseify Mobile
+
 Poseify Mobile is a motion capture mobile application designed to enable users to create FBX and BVH animations based on videos recorded on their smartphones. This app is particularly aimed at early adopters in its current stage, offering them an opportunity to access and use the app during its early development phase.
 
 Key features and aspects of Poseify Mobile include:
@@ -15,25 +16,83 @@ Key features and aspects of Poseify Mobile include:
 
 1. **Target Audience**: The app is likely targeted at professionals and enthusiasts in fields like animation, game development, visual effects, and digital content creation, who require a practical and efficient tool for motion capture.
 
-# Animations List
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin elementum mauris tempus, euismod eros id, placerat quam. Quisque non dui libero. Suspendisse faucibus nunc id imperdiet convallis. Donec vulputate turpis dapibus, pellentesque nisi eget, volutpat tellus. Proin finibus est at augue malesuada tempor. Curabitur eget elementum justo. Praesent euismod ac felis vitae blandit. Nam volutpat congue dui non volutpat. Vestibulum vulputate laoreet efficitur. Praesent viverra fermentum egestas. Morbi vel ultricies tellus. Cras ut venenatis velit. Morbi eu mauris id mi accumsan rutrum et non augue.
+# Login
 
-Nulla sed efficitur est. Proin et urna sapien. In nec pharetra metus. Praesent mattis tortor quis massa ornare varius. Nam a lectus lacus. Pellentesque elementum ante diam, in consectetur lectus euismod a. Phasellus vestibulum laoreet neque sed egestas. Phasellus a rutrum risus.
+The login screen is the first interface users encounter when opening the app.
+
+## Dual Functionality
+- **Authentication**: The primary purpose is for user authentication.
+- **Information Board**: Additionally, it serves as an information board.
+
+## Server Status and Developer Messages
+- **Server Availability**: Since the servers are not operational 24/7, the current state of the server is prominently displayed here.
+- **Developer Communications**: Along with the server status, there's a section for messages from the developers, providing updates, information, or alerts.
+
+## Login Method
+- **Poseify Identity Server**: Login is facilitated through the Poseify identity server, which currently supports Google logins.
+- **Feedback for Additional Logins**: If users wish for more login methods, they are encouraged to suggest them via the feedback form available at the bottom of the wiki.
+
+
+# Animations List
+
+The Animations List serves as the home area of the app, providing users with an overview of all their animations.
+
+![Screenshot of Animations List](url-to-screenshot)
+
+## Animation States
+The icons on the left indicate the state of the animations:
+- **Error**: Indicates an issue during the creation process.
+- **Queued**: The animation process is pending due to the GPU being busy.
+- **Processing**: The animation is currently being processed by the GPU.
+- **Success**: The animation is ready for viewing.
+
+## Interaction
+- **Successful Animations**: Tapping on a successful animation opens a 3D preview, where users can share the animations as FBX or BVH files.
+  
+  ![Screenshot of Preview Window](url-to-screenshot)
+  
+- **Unsuccessful Animations**: Selecting a failed animation displays a prompt with details about its current state.
+  
+  ![Screenshot of Multiple Prompts](url-to-screenshot)
 
 # Recording
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin elementum mauris tempus, euismod eros id, placerat quam. Quisque non dui libero. Suspendisse faucibus nunc id imperdiet convallis. Donec vulputate turpis dapibus, pellentesque nisi eget, volutpat tellus. Proin finibus est at augue malesuada tempor. Curabitur eget elementum justo. Praesent euismod ac felis vitae blandit. Nam volutpat congue dui non volutpat. Vestibulum vulputate laoreet efficitur. Praesent viverra fermentum egestas. Morbi vel ultricies tellus. Cras ut venenatis velit. Morbi eu mauris id mi accumsan rutrum et non augue.
 
-Nulla sed efficitur est. Proin et urna sapien. In nec pharetra metus. Praesent mattis tortor quis massa ornare varius. Nam a lectus lacus. Pellentesque elementum ante diam, in consectetur lectus euismod a. Phasellus vestibulum laoreet neque sed egestas. Phasellus a rutrum risus.
+To create animations, users need to record the desired motion using their mobile phone camera. Uploading existing videos will be a future feature.
+
+### Camera Access
+- The app requests camera access before recording. Users must grant permission to proceed.
+  
+  ![Screenshot of Enable Button](url-to-screenshot)
+
+### Motion Capture Options
+Currently available for early access:
+- **Single Full Body**: Creates an animation from a single video. For optimal results, include only one person in the frame, who must remain visible throughout.
+
+In development (not yet accessible):
+- **Face Capture**: Captures facial animations.
+- **Hands Capture**: Focuses on hand movements.
+- **Full Capture**: Combines all the above methods for a comprehensive animation.
+
+![Screenshot of Select Dialog](url-to-screenshot)
+
+### Recording Procedure
+- Users can record using either the front or back camera.
+- Start recording by pressing the button at the screen's bottom.
+
+**Note**: During the early access phase, recording options might be limited to prevent GPU overuse. This will be addressed in the full release.
 
 # Settings
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin elementum mauris tempus, euismod eros id, placerat quam. Quisque non dui libero. Suspendisse faucibus nunc id imperdiet convallis. Donec vulputate turpis dapibus, pellentesque nisi eget, volutpat tellus. Proin finibus est at augue malesuada tempor. Curabitur eget elementum justo. Praesent euismod ac felis vitae blandit. Nam volutpat congue dui non volutpat. Vestibulum vulputate laoreet efficitur. Praesent viverra fermentum egestas. Morbi vel ultricies tellus. Cras ut venenatis velit. Morbi eu mauris id mi accumsan rutrum et non augue.
 
-Nulla sed efficitur est. Proin et urna sapien. In nec pharetra metus. Praesent mattis tortor quis massa ornare varius. Nam a lectus lacus. Pellentesque elementum ante diam, in consectetur lectus euismod a. Phasellus vestibulum laoreet neque sed egestas. Phasellus a rutrum risus.
+This section includes various non-core functionalities, such as:
+- Contacting developers.
+- Signing out.
 
-# Early Testing
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin elementum mauris tempus, euismod eros id, placerat quam. Quisque non dui libero. Suspendisse faucibus nunc id imperdiet convallis. Donec vulputate turpis dapibus, pellentesque nisi eget, volutpat tellus. Proin finibus est at augue malesuada tempor. Curabitur eget elementum justo. Praesent euismod ac felis vitae blandit. Nam volutpat congue dui non volutpat. Vestibulum vulputate laoreet efficitur. Praesent viverra fermentum egestas. Morbi vel ultricies tellus. Cras ut venenatis velit. Morbi eu mauris id mi accumsan rutrum et non augue.
+# Demos
+How to use Poseify Mobile with Unity
+How to use Poseify Mobile with Blender
 
-Nulla sed efficitur est. Proin et urna sapien. In nec pharetra metus. Praesent mattis tortor quis massa ornare varius. Nam a lectus lacus. Pellentesque elementum ante diam, in consectetur lectus euismod a. Phasellus vestibulum laoreet neque sed egestas. Phasellus a rutrum risus.
+# Early Testing and Feedback
 
-
-# 
+- **Early Testers**: Interested in joining as an early tester for free? Please sign up via the [form](https://forms.gle/HB9j2V7wnwynn53B6). Thank you! ❤️
+  
+- **Feedback**: If you are an early adopter or have seen the Poseify App demo, your feedback is invaluable. Please share it through our feedback [form](https://forms.gle/sDNKcVtTeGVmk19DA). Thank you, again! ❤️
