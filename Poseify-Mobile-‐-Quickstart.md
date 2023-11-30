@@ -20,6 +20,8 @@ Key features and aspects of Poseify Mobile include:
 
 The login screen is the first interface users encounter when opening the app.
 
+![image](https://github.com/fierc3/poseify/assets/16936182/6fe3389d-4db6-435a-bea7-5313fcc58dfe)
+
 ## Dual Functionality
 - **Authentication**: The primary purpose is for user authentication.
 - **Information Board**: Additionally, it serves as an information board.
@@ -37,7 +39,7 @@ The login screen is the first interface users encounter when opening the app.
 
 The Animations List serves as the home area of the app, providing users with an overview of all their animations.
 
-![Screenshot of Animations List](url-to-screenshot)
+![image](https://github.com/fierc3/poseify/assets/16936182/7b7473ee-28b8-48fd-b977-e05617140881)
 
 ## Animation States
 The icons on the left indicate the state of the animations:
@@ -49,11 +51,9 @@ The icons on the left indicate the state of the animations:
 ## Interaction
 - **Successful Animations**: Tapping on a successful animation opens a 3D preview, where users can share the animations as FBX or BVH files.
   
-  ![Screenshot of Preview Window](url-to-screenshot)
+![image](https://github.com/fierc3/poseify/assets/16936182/2e76b692-e787-480e-b477-e0f3c5db73e3)
   
 - **Unsuccessful Animations**: Selecting a failed animation displays a prompt with details about its current state.
-  
-  ![Screenshot of Multiple Prompts](url-to-screenshot)
 
 # Recording
 
@@ -61,8 +61,6 @@ To create animations, users need to record the desired motion using their mobile
 
 ### Camera Access
 - The app requests camera access before recording. Users must grant permission to proceed.
-  
-  ![Screenshot of Enable Button](url-to-screenshot)
 
 ### Motion Capture Options
 Currently available for early access:
@@ -72,8 +70,6 @@ In development (not yet accessible):
 - **Face Capture**: Captures facial animations.
 - **Hands Capture**: Focuses on hand movements.
 - **Full Capture**: Combines all the above methods for a comprehensive animation.
-
-![Screenshot of Select Dialog](url-to-screenshot)
 
 ### Recording Procedure
 - Users can record using either the front or back camera.
