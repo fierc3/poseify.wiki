@@ -84,7 +84,13 @@ This section includes various non-core functionalities, such as:
 - Signing out.
 
 # Demos
-How to use Poseify Mobile with Unity
+
+### How to use Poseify Mobile with Unity
+
+https://youtu.be/qDL95QBMFcg
+
+[![Unity Tutorial](https://img.youtube.com/vi/qDL95QBMFcg/0.jpg)](https://youtu.be/qDL95QBMFcg "Unity Tutorial")
+
 How to use Poseify Mobile with Blender
 
 # Early Testing and Feedback
