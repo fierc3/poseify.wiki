@@ -91,7 +91,14 @@ https://youtu.be/qDL95QBMFcg
 
 [![Unity Tutorial](https://img.youtube.com/vi/qDL95QBMFcg/0.jpg)](https://youtu.be/qDL95QBMFcg "Unity Tutorial")
 
-How to use Poseify Mobile with Blender
+### How to use Poseify Mobile with Blender
+
+[poseify2mixamo.json](https://github.com/fierc3/poseify/files/13598069/poseify2mixamo.json)
+
+https://youtu.be/JAYB9XkWBoY
+
+[![BlenderTutorial](https://img.youtube.com/vi/JAYB9XkWBoY/0.jpg)](https://youtu.be/JAYB9XkWBoY "BlenderTutorial")
+
 
 # Early Testing and Feedback
 
